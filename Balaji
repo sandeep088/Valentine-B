@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Propose Day 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background: #28a745;
+      color: white;
+    }
+
+    #yes:hover {
+      background: #218838;
+    }
+
+    #no {
+      background: #dc3545;
+      color: white;
+      position: absolute;
+    }
+
+    #message {
+      font-size: 24px;
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Akshitha will you be my Valentine ? 🌹❤</h1>
+    <p>Choose wisely : No button is shy 🙈</p>
+
+    <button id="yes" onclick="yesClicked()">Yes 💖</button>
+    <button id="no" onmouseover="moveNo()">No 😜</button>
+
+    <div id="message">Yayyy! 😍💖  
+      <br>That’s the best decision ever 💑✨</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const funnyTexts = [
+      "Oops! Wrong choice 😅",
+      "Maybe it's a mistake 🤭",
+      "Try again 😜",
+      "Nope! Not today 😏",
+      "Your mouse slipped 😂"
+    ];
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.innerText = funnyTexts[Math.floor(Math.random() * funnyTexts.length)];
+    }
+
+    function yesClicked() {
+      document.getElementById("message").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
